@@ -1,5 +1,5 @@
 [versions]
-alchemist = "49.2.0"
+alchemist = "50.0.8"
 kotest = "6.2.7"
 
 [libraries]
