@@ -16,7 +16,7 @@ sourceSets {
 }
 
 multiJvm {
-    jvmVersionForCompilation.set(17)
+    jvmVersionForCompilation.set(file(".java-version").readLines().single().substringBefore(".").toInt())
 }
 
 // Modules, versions, and bundles are declared in gradle/libs.versions.toml
