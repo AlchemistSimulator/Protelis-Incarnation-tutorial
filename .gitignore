@@ -1,5 +1,9 @@
-/bin/
-/build/
 .metadata/
 .gradle/
 .idea/
+bin/
+build/
+graphify-out/cache/
+graphify-out/manifest.json
+graphify-out/cost.json
+.graphify_*
