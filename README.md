@@ -1,87 +1,94 @@
 # Alchemist tutorial with Protelis
 
-This tutorial includes a series of exercises of increasing complexity that showcase the Alchemist simulator's Protelis incarnation.
+[![CI](https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/actions/workflows/build-and-deploy.yml/badge.svg?branch=master)](https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/actions/workflows/build-and-deploy.yml)
 
-## How to launch
+A series of exercises of increasing complexity on using [Protelis], an aggregate programming language,
+inside the [Alchemist] simulator.
+It starts from an empty world and ends with a network of devices computing their distance from a source.
 
-### Prerequisites
+The tutorial covers how to write simulations. It does not teach the Protelis language itself.
 
-The only prerequisite is a Java version compatible with Gradle.
-This project is configured to automatically upgrade the version of Gradle it relies upon,
-so usually the last entry of the [Gradle-Java compatibility matrix](https://docs.gradle.org/current/userguide/compatibility.html) is the one to consider.
-At the time of writing, the minimum required version is Java 8.
-You can verify the version by running `java -version` in a terminal.
-In case you have no Java installed, we suggest to use the latest LTS version from [AdoptOpenJDK](https://adoptopenjdk.net/).
+## Quick start
 
-Note that, internally, the simulator requires Java 11 or above.
-The project is configured to self-provision a compatible Java environment,
-assuming that network connection is available.
+You need Git, an Internet connection, and Java 8 or later to launch [Gradle].
+Any recent release will do: if you have none, get the latest LTS from [Adoptium].
+Gradle downloads everything else, including the Java versions needed to build and run the simulations.
 
-### Using Gradle
-
-The easiest way to launch the examples is by relying on the pre-configured [Gradle][Gradle] build script.
-It will automatically download all the required libraries, set up the environment, and execute the simulator via command line for you.
-
-Gradle has been preconfigured in this repository for executing available Alchemist simulations inside `src/main/yaml/`.
-For each such file, one Gradle task is generated.
-By executing `./gradlew tasks`, these tasks will be displayed in the `Run Alchemist tasks` category, similar to (this may change):
-
-```
-Run Alchemist tasks
--------------------
-run00-minimal - Launches simulation 00-minimal
-run01-nodes - Launches simulation 01-nodes
-run02-manynodes - Launches simulation 02-manynodes
-run03-grid - Launches simulation 03-grid
-run04-perturb-grid - Launches simulation 04-perturb-grid
-run05-content - Launches simulation 05-content
-run06-program - Launches simulation 06-program
-run07-gradient - Launches simulation 07-gradient
-runAll - Launches all simulations
-
-```
-
-Alchemist uses JSON files for modelling effects with the classic Swing UI.
-If an effect file with the same name of the YAML simulation file is found in the `effects` folder,
-it will be loaded as default graphics file.
-If none is found, Alchemist will be started with the default effects set
-(you can always fiddle with the rendering from within the simulator).
-
-As first step, use `git` to locally clone this repository.
-
-In order to launch all simulations, open a terminal and move to the project root folder, then on UNIX:
 ```bash
-./gradlew runAll
-```
-On Windows:
-```
-gradlew.bat runAll
+git clone https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial.git
+cd Protelis-Incarnation-tutorial
+./gradlew run01-nodes
 ```
 
-Note that the first launch will be rather slow, since Gradle will download all the required files.
-They will get cached in the user's home folder (as per Gradle normal behavior).
+On Windows, use `gradlew.bat` in place of `./gradlew`.
 
-## Graphic interface shortcuts
+The first launch is slow, because of the downloads.
+When the window opens, press <kbd>L</kbd> to show the link between the two nodes.
+Nothing moves yet: the first simulation with a program to run is `06-program`, which starts when you press <kbd>P</kbd>.
 
-The graphical interface that pops up when Alchemist is executed providing a YAML file on the command line is a stripped-down version of the one that shows when the simulator is invoked by `java -jar` or by double clicking.
+## The exercises
 
-In order to use such interface, consider the following command list:
+Follow them in order. For each one, open the simulation file, read its comments, launch it, then try changing it.
 
-| Key binding | Active          | Effect                                                                |
-| ------------ | -------------- | --------------------------------------------------------------------- |
-| L            | always         | (En/Dis)ables the painting of links between nodes                     |
-| M            | always         | (En/Dis)ables the painting of a marker on the closest node            |
-| Mouse pan    | in normal mode | Moves around                                                          |
-| Mouse wheel  | in normal mode | Zooms in/out                                                          |
-| Double click | in normal mode | Opens a frame with the closest node information                       |
-| Right click  | in normal mode | Enters screen rotation mode                                           |
-| P            | always         | Plays/pauses the simulation                                           |
-| R            | always         | Enables the real-time mode                                            |
-| Left arrow   | always         | Speeds the simulation down (more calls to the graphics)               |
-| Right arrow  | always         | Speeds the simulation up (less calls to the graphics)                 |
-| S            | always         | Enters / exits the select mode (nodes can be selected with the mouse) |
-| O            | in select mode | Selected nodes can be moved by drag and drop                          |
-| E            | in select mode | Enters edit mode (to manually change node contents)                   |
+| Simulation file                                             | Launch with                   | What it introduces                                          |
+| ----------------------------------------------------------- | ----------------------------- | ----------------------------------------------------------- |
+| [`00-minimal`](src/main/yaml/00-minimal.yml)                | `./gradlew run00-minimal`      | The smallest valid simulation: an empty world               |
+| [`01-nodes`](src/main/yaml/01-nodes.yml)                    | `./gradlew run01-nodes`        | Placing nodes, linking them, and using the interface        |
+| [`02-manynodes`](src/main/yaml/02-manynodes.yml)            | `./gradlew run02-manynodes`    | Deploying 10000 nodes at random in a circle                 |
+| [`03-grid`](src/main/yaml/03-grid.yml)                      | `./gradlew run03-grid`         | Deploying nodes on a regular grid                           |
+| [`04-perturb-grid`](src/main/yaml/04-perturb-grid.yml)      | `./gradlew run04-perturb-grid` | Adding randomness to the grid                               |
+| [`05-content`](src/main/yaml/05-content.yml)                | `./gradlew run05-content`      | Giving nodes data (sensors), everywhere or in an area       |
+| [`06-program`](src/main/yaml/06-program.yml)                | `./gradlew run06-program`      | Running a Protelis program written in the simulation file   |
+| [`07-gradient`](src/main/yaml/07-gradient.yml)              | `./gradlew run07-gradient`     | Loading a program from a [Protelis module][distanceTo]      |
 
-[Alchemist releases]: https://github.com/AlchemistSimulator/Alchemist/releases
-[Gradle]: http://gradle.org/
+`./gradlew runAll` launches all the simulations, and `./gradlew tasks` lists the available tasks.
+
+## Using the graphical interface
+
+| Input                             | When           | Effect                                                         |
+| --------------------------------- | -------------- | -------------------------------------------------------------- |
+| <kbd>P</kbd>                      | always         | Plays or pauses the simulation                                 |
+| <kbd>R</kbd>                      | always         | Toggles real-time mode                                         |
+| <kbd>←</kbd>                      | always         | Slows the simulation down (the graphics update more often)     |
+| <kbd>→</kbd>                      | always         | Speeds the simulation up (the graphics update less often)      |
+| <kbd>L</kbd>                      | always         | Shows or hides the links between nodes                         |
+| <kbd>M</kbd>                      | always         | Shows or hides the marker on the node closest to the pointer   |
+| Mouse wheel                       | always         | Zooms in and out                                               |
+| Left button drag                  | in normal mode | Moves the view                                                 |
+| Right button drag                 | in normal mode | Rotates the view                                               |
+| Double click                      | marker visible | Shows the contents and program of the marked node              |
+| <kbd>S</kbd>                      | always         | Enters or leaves select mode: drag a rectangle to select nodes |
+| <kbd>O</kbd>                      | in select mode | Moves the selected nodes: drag them to their new position      |
+| <kbd>E</kbd>                      | in select mode | Edits the contents of the selected nodes                       |
+| <kbd>C</kbd>                      | in select mode | Clones the selected nodes: click where to put the copies       |
+| <kbd>D</kbd>                      | in select mode | Deletes the selected nodes                                     |
+
+## Experimenting
+
+- **Add a simulation:** create a `.yml` file in `src/main/yaml/`. Gradle generates a task named `run` followed by the
+  file name: `my-test.yml` is launched by `./gradlew runMy-test`.
+- **Change its look:** save the effects from the interface as `effects/<simulation name>.json`,
+  and they will be loaded at the next launch.
+- **Write a Protelis module:** add a `.pt` file in `src/main/protelis/`, in the folder matching its module name, as in
+  [`distanceTo.pt`][distanceTo], then use the module name as `program` in the simulation file.
+- **Run without the interface:** add `-Pbatch=true`. The simulation stops after 2 simulated time units.
+- **Check that everything works:** `./gradlew test` runs every simulation without the interface.
+
+If Gradle reports a task as `UP-TO-DATE` and no window opens, nothing has changed since the last run.
+Add `--rerun` to launch it anyway:
+
+```bash
+./gradlew run07-gradient --rerun
+```
+
+## Learn more
+
+- [Alchemist website and documentation][Alchemist]
+- [Protelis website and documentation][Protelis]
+- [Report a problem with this tutorial](https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/issues)
+
+[Adoptium]: https://adoptium.net/
+[Alchemist]: https://alchemistsimulator.github.io/
+[Gradle]: https://gradle.org/
+[Protelis]: https://protelis.github.io/
+[distanceTo]: src/main/protelis/org/protelis/tutorial/distanceTo.pt
